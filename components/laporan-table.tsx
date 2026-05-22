@@ -194,14 +194,29 @@ export function LaporanTable({
                                     <td className="p-4 text-center">
                                         <div className="flex justify-center">
                                             {mode === 'engineer' ? (
-                                                <button
-                                                    type="button"
-                                                    // MENGGUNAKAN FUNGSI DARI PARENT, bukan dispatchEvent kustom
-                                                    onClick={() => onOpenTindakLanjut ? onOpenTindakLanjut(laporan.id) : console.log('Fungsi onOpenTindakLanjut belum dikirim dari parent')}
-                                                    className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs rounded-xl font-bold transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5 whitespace-nowrap"
-                                                >
-                                                    Proses Tindakan
-                                                </button>
+                                                laporan.status === 'baik' ? (
+                                                    <span className="text-sm text-slate-400 italic">
+                                                        Aman / Tidak perlu tindakan
+                                                    </span>
+                                                ) : laporan.status === 'kurang' ? (
+                                                    <button
+                                                        type="button"
+                                                        // MENGGUNAKAN FUNGSI DARI PARENT, bukan dispatchEvent kustom
+                                                        onClick={() => onOpenTindakLanjut ? onOpenTindakLanjut(laporan.id) : console.log('Fungsi onOpenTindakLanjut belum dikirim dari parent')}
+                                                        className="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 text-xs rounded-xl font-bold transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5 whitespace-nowrap"
+                                                    >
+                                                        Proses Tindakan
+                                                    </button>
+                                                ) : (
+                                                    <button
+                                                        type="button"
+                                                        // MENGGUNAKAN FUNGSI DARI PARENT, bukan dispatchEvent kustom
+                                                        onClick={() => onOpenTindakLanjut ? onOpenTindakLanjut(laporan.id) : console.log('Fungsi onOpenTindakLanjut belum dikirim dari parent')}
+                                                        className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 text-xs rounded-xl font-bold transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5 whitespace-nowrap"
+                                                    >
+                                                        Proses Tindakan
+                                                    </button>
+                                                )
                                             ) : (
                                                 <button
                                                     onClick={() => onOpenDetail?.(laporan)}
